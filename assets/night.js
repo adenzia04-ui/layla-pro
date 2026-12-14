@@ -16,7 +16,8 @@ function dayPos() {
 }
 let lastCh = -2;
 function pageState(d) {
-  sky.style.opacity = d > -0.4 && d < 6.2 ? 1 : 0;
+  const r = dayline.getBoundingClientRect();
+  sky.style.opacity = r.top < innerHeight * .2 && r.bottom > innerHeight * .6 ? 1 : 0;
   const ch = d < 0 ? -1 : Math.min(5, Math.floor(d));
   if (ch !== lastCh) { lastCh = ch; chapters.forEach((c, i) => c.classList.toggle('is-here', i === ch)); }
 }
@@ -58,18 +59,18 @@ function build(renderer) {
     fragmentShader: [
       'uniform sampler2D day,night;uniform vec3 sun;uniform float glow;varying vec2 vU;varying vec3 vN;varying vec3 vV;',
       'void main(){float l=dot(normalize(vN),normalize(sun));float m=smoothstep(-.12,.22,l);',
-      'vec3 d=texture2D(day,vU).rgb;float g=dot(d,vec3(.3,.59,.11));d=mix(vec3(g),d,.55)*vec3(.62,.7,.9)*.8;',
+      'vec3 d=texture2D(day,vU).rgb;float g=dot(d,vec3(.3,.59,.11));d=mix(vec3(g),d,.7)*vec3(.75,.8,.95)*1.05;',
       'vec3 n=texture2D(night,vU).rgb;float c=dot(n,vec3(.33));vec3 city=vec3(1.,.74,.36)*pow(c,1.4)*(1.6+glow*1.6);',
       'vec3 col=mix(city+vec3(.006,.012,.03),d*(.25+.75*max(l,0.)),m);',
       'float tw=smoothstep(.22,0.,abs(l));col+=vec3(.85,.55,.25)*tw*.18;',
-      'float f=pow(1.-max(dot(normalize(vN),vV),0.),3.);col+=mix(vec3(.25,.4,.9),vec3(.95,.7,.35),.35)*f*.9;',
+      'float f=pow(1.-max(dot(normalize(vN),vV),0.),3.);col+=mix(vec3(.3,.45,.85),vec3(.95,.72,.4),.45)*f*.45;',
       'gl_FragColor=vec4(col,1.);}'].join('\n') });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMat);
   earth.rotation.z = .41; world.add(earth);
   const atm = new THREE.Mesh(new THREE.SphereGeometry(1.12, 64, 64), new THREE.ShaderMaterial({
     transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: 'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'varying vec3 vN;void main(){float i=pow(max(.72-dot(vN,vec3(0,0,1.)),0.),3.);gl_FragColor=vec4(vec3(.35,.5,1.)*i*1.4+vec3(.9,.65,.3)*i*.35,i);}' }));
+    fragmentShader: 'varying vec3 vN;void main(){float i=pow(max(.72-dot(vN,vec3(0,0,1.)),0.),3.);gl_FragColor=vec4(vec3(.35,.5,.95)*i*.55+vec3(.95,.7,.35)*i*.3,i*.6);}' }));
   world.add(atm);
 
   /* Tahajjud lights: gold points over places where people pray, shown only on the night side */
@@ -103,7 +104,7 @@ function build(renderer) {
     const draw = () => { g.clearRect(0, 0, 512, 160); g.textAlign = 'center'; g.fillStyle = '#f6efe0'; g.font = '600 54px Outfit, sans-serif'; g.fillText(a, 256, 66);
       g.fillStyle = '#d9b26a'; g.font = '500 40px Inter, sans-serif'; g.fillText(b, 256, 124); t.needsUpdate = true; };
     draw(); if (document.fonts) document.fonts.ready.then(draw);
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, opacity: .4 })); s.scale.set(.62, .194, 1); return s;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, opacity: .4 })); s.scale.set(.74, .23, 1); return s;
   };
   const marks = PR.map((p, i) => {
     const a = Math.PI * .5 - i * (Math.PI * 2 / 6), x = Math.cos(a) * RR, y = Math.sin(a) * RR;
@@ -126,8 +127,8 @@ function build(renderer) {
   function frame(now) {
     const t = (now - t0) / 1000, d = dayPos(); sd += (d - sd) * (reduce ? 1 : .08); pageState(d);
     // the sun: rising at Fajr, high at Dhuhr, low at Asr, setting at Maghrib, behind the Earth for Isha and the night
-    const sunA = lerp(-2.4, 3.6, clamp((sd + .6) / 5.2));
-    sunV.set(Math.cos(sunA), .22, Math.sin(sunA)).normalize();
+    const sunA = lerp(.35, 4.4, clamp((sd + .2) / 5.6));
+    sunV.set(-Math.cos(sunA), .25, Math.sin(sunA) * .9 + .15).normalize();
     earthMat.uniforms.sun.value.copy(sunV);
     sunS.position.copy(sunV).multiplyScalar(18); sunS.material.opacity = clamp(.9 - Math.max(0, sd - 3.4) * .7, 0, .9);
     earth.rotation.y = -1.2 + sd * .55 + t * .012;
@@ -143,7 +144,7 @@ function build(renderer) {
     marks.forEach((m, i) => {
       const on = i === ch && sd > -.4;
       m.dot.scale.setScalar(lerp(m.dot.scale.x, on ? .34 : .13, .12));
-      m.l.material.opacity = lerp(m.l.material.opacity, on ? 1 : .32, .1);
+      m.l.material.opacity = lerp(m.l.material.opacity, on ? 1 : .55, .1);
     });
     renderer.render(scene, cam); requestAnimationFrame(frame);
   }
