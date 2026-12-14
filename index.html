@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Layla Pro — a prayer app for iPhone and Android</title>
+<title>Layl Pro — a prayer app for iPhone and Android</title>
 <meta name="description" content="Prayer times drawn as an arc, a shield that holds your apps while you pray, the whole Qur’an with word-by-word recitation, Tahajjud on a living globe, and friends who see whether you prayed. Download for Android now.">
-<link rel="canonical" href="https://adenzia04-ui.github.io/layla-pro/">
+<link rel="canonical" href="https://laylpro.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Layla Pro">
-<meta property="og:title" content="Layla Pro — keep your prayers with you">
+<meta property="og:site_name" content="Layl Pro">
+<meta property="og:title" content="Layl Pro — keep your prayers with you">
 <meta property="og:description" content="Prayer times, a prayer lock, a year of dots, a Tahajjud globe, friends and widgets. For iPhone and Android.">
-<meta property="og:url" content="https://adenzia04-ui.github.io/layla-pro/">
-<meta property="og:image" content="https://adenzia04-ui.github.io/layla-pro/og.png">
+<meta property="og:url" content="https://laylpro.com/">
+<meta property="og:image" content="https://laylpro.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Layla Pro — keep your prayers with you">
+<meta name="twitter:title" content="Layl Pro — keep your prayers with you">
 <meta name="twitter:description" content="Prayer times, a prayer lock, a year of dots, a Tahajjud globe, friends and widgets. For iPhone and Android.">
-<meta name="twitter:image" content="https://adenzia04-ui.github.io/layla-pro/og.png">
+<meta name="twitter:image" content="https://laylpro.com/og.png">
 <meta name="theme-color" content="#060D1B">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -307,13 +307,18 @@ window.LAYLA = {
 }
 
 </style>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500&f[]=satoshi@400,600&display=swap">
+<link rel="stylesheet" href="assets/day.css?v=1">
+<link rel="stylesheet" href="assets/phone.css?v=1">
+<script>window.LAYLA=Object.assign(window.LAYLA||{},{PLAY_URL:"https://play.google.com/store/apps/details?id=com.adenzia.layla"});</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Site">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/mark.webp" width="179" height="360" alt="">Layla Pro</a>
+    <a class="brand" href="#top"><img src="assets/mark.webp" width="179" height="360" alt="">Layl Pro</a>
     <ul>
       <li><a href="#prayer">Prayer</a></li>
       <li><a href="#quran">Qur’an</a></li>
@@ -334,12 +339,11 @@ window.LAYLA = {
   <div class="wrap">
     <div class="hero-copy">
       <div class="wordmark">
-        <picture><source srcset="assets/mark.webp" type="image/webp"><img src="assets/mark.png" width="179" height="360" alt="The Layla Pro mark, a gold calligraphic flame"></picture>
-        <h1>Layla<span> Pro</span></h1>
-        <span class="ar" lang="ar" dir="rtl" aria-hidden="true">ليلى</span>
+        <picture><source srcset="assets/mark.webp" type="image/webp"><img src="assets/mark.png" width="179" height="360" alt="The Layl Pro mark, a gold calligraphic flame"></picture>
+        <h1>Layl<span> Pro</span></h1>
+        <span class="ar" lang="ar" dir="rtl" aria-hidden="true">ليل</span>
       </div>
-      <p class="tagline">Keep your prayers with you.</p>
-      <p class="lede">A prayer app for iPhone and Android. Times drawn as the sun moves, a shield that holds your other apps while you pray, a year of prayer in 365 dots, a globe lit by everyone praying Tahajjud tonight, and friends who can see whether you prayed today. Built by one person, in the colours of the night.</p>
+      <p class="tagline">One day, five prayers, and a phone that keeps them with you.</p>
       <div class="hero-actions">
         <a class="btn big" href="#get" data-play>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.7-2.9a.35.35 0 0 0-.6-.35l-1.72 2.98A10.6 10.6 0 0 0 12 8c-1.8 0-3.5.43-5 1.23L5.3 6.25a.35.35 0 1 0-.6.35l1.7 2.9C3.6 11 1.8 13.3 1.5 16h21c-.3-2.7-2.1-5-4.9-6.5zM7 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
@@ -356,9 +360,7 @@ window.LAYLA = {
     <div class="hero-visual">
       <canvas id="globe" width="1040" height="1040" aria-label="The Earth at night, with points of light where people are praying Tahajjud"></canvas>
       <div class="globe-caption"><span class="dot"></span>Someone is praying right now</div>
-      <div class="device">
-        <picture><source srcset="assets/screens/home.webp" type="image/webp"><img src="assets/screens/home.jpg" width="590" height="1280" alt="The Home screen: a greeting, the globe, Fajr at 5:55 AM with the clock reading 4:08 AM and Fajr in 1 hour 46 minutes, the sun arc with all six moments, and today's progress" fetchpriority="high"></picture>
-      </div>
+      <div class="device livephone" id="livephone" role="img" aria-label="The Layl Pro home screen, showing the prayer times where you are"></div>
     </div>
   </div>
 </header>
@@ -373,6 +375,64 @@ window.LAYLA = {
     <div><b>365</b><span>dots, one a day</span></div>
   </div>
 </div>
+
+<!-- ── ONE DAY (3D) ── -->
+<div class="d3sky" aria-hidden="true"><canvas id="scene"></canvas></div>
+  <div class="dayline" id="dayline">
+
+    <section class="ch" id="fajr" data-screen="home">
+      <div class="ch__text">
+        <p class="ch__time"><b>05:52</b><span>Fajr <i lang="ar">الفجر</i></span></p>
+        <h2>Begin before the sun does.</h2>
+        <p>Layl Pro opens on the day drawn as one arc, Fajr to Isha. The sun sits where it really is, the next prayer is lit, and a countdown runs beneath it. Every time is worked out on your phone, from where you stand.</p>
+        <ul class="ch__facts"><li>Adhan, chime, bell or soft</li><li>Minutes-before nudges</li><li>Qibla from the same place</li></ul>
+      </div>
+    </section>
+
+    <section class="ch ch--light" id="dhuhr" data-screen="shield">
+      <div class="ch__text">
+        <p class="ch__time"><b>13:09</b><span>Dhuhr <i lang="ar">الظهر</i></span></p>
+        <h2>The middle of a busy day, held still.</h2>
+        <p>When the prayer comes in, Prayer Focus holds the apps you picked for thirty minutes. Open one and the prayer screen covers it. Calls are never held, and Layl Pro itself always opens. On iPhone it is a Screen Time shield; on Android it is a firm nudge you can step past.</p>
+        <ul class="ch__facts"><li>Only the apps you choose</li><li>Thirty minutes, then it lets go</li><li>“I missed this prayer” is always one tap</li></ul>
+      </div>
+    </section>
+
+    <section class="ch ch--light" id="asr" data-screen="mushaf">
+      <div class="ch__text">
+        <p class="ch__time"><b>16:23</b><span>Asr <i lang="ar">العصر</i></span></p>
+        <h2>Ten quiet minutes with the Qur’an.</h2>
+        <p>The Madinah mushaf, all 604 pages as they are printed, with IndoPak and Tajweed beside it. Press play and the word being recited lights in gold as you hear it. Eighteen reciters, over a hundred translations, and any surah ready offline.</p>
+        <ul class="ch__facts"><li>Word-by-word recitation</li><li>Ibn Kathir under any ayah</li><li>Repeat an ayah to memorise</li></ul>
+      </div>
+    </section>
+
+    <section class="ch" id="maghrib" data-screen="friends">
+      <div class="ch__text">
+        <p class="ch__time"><b>19:12</b><span>Maghrib <i lang="ar">المغرب</i></span></p>
+        <h2>Sunset, and the people you pray for.</h2>
+        <p>Share a six-letter code and a friend appears as five dots, one for each prayer, filling as their day is prayed. Send a verse, say MashaAllah on a milestone, keep a forty-day circle. There is no leaderboard, on purpose.</p>
+        <ul class="ch__facts"><li>Five dots, never a rank</li><li>“Quiet for now” hides your numbers</li><li>Jumu’ah: which masjid?</li></ul>
+      </div>
+    </section>
+
+    <section class="ch" id="isha" data-screen="profile">
+      <div class="ch__text">
+        <p class="ch__time"><b>20:22</b><span>Isha <i lang="ar">العشاء</i></span></p>
+        <h2>The day, kept honestly.</h2>
+        <p>A prayer counts when you confirm it, and with Premium you confirm by scanning your prayer mat. Every day becomes a dot in a year of 365: green for all five, amber for still open, rose for a prayer missed.</p>
+        <ul class="ch__facts"><li>Streak, longest streak, prayers, Tahajjud</li><li>Nothing is ever inferred</li><li>A pause for sisters, never shown to anyone</li></ul>
+      </div>
+    </section>
+
+    <section class="ch" id="night" data-screen="tahajjud">
+      <div class="ch__text">
+        <p class="ch__time"><b>02:21</b><span>The last third <i lang="ar">التهجد</i></span></p>
+        <h2>You are not the only one awake.</h2>
+        <p>Layl Pro splits the night from Maghrib to Fajr into thirds and lights the last. Tap “I am praying Tahajjud” and a light appears on the Earth at night, beside everyone else praying. Each light is a five-kilometre area, never a person, and fades after four hours.</p>
+      </div>
+    </section>
+  </div>
 
 <!-- ── PRAYER ─────────────────────────────────── -->
 <section id="prayer">
@@ -417,12 +477,12 @@ window.LAYLA = {
       <div class="two flip" id="lock">
         <div class="copy">
           <h3>A phone that waits for you to pray.</h3>
-          <p class="lede">When a prayer comes in, Layla Pro can hold the apps you chose behind a Screen Time shield. Social feeds, games, whatever pulls at you. Calls, and Layla Pro itself, are never held, so the switch that turns the shield off is always reachable.</p>
+          <p class="lede">When a prayer comes in, Layl Pro can hold the apps you chose behind a Screen Time shield. Social feeds, games, whatever pulls at you. Calls, and Layl Pro itself, are never held, so the switch that turns the shield off is always reachable.</p>
           <ul class="points">
-            <li><b>Confirm with your prayer mat.</b> Tap that you prayed, then point the camera at your mat. Layla Pro recognises it on the phone, marks the prayer, and the shield drops.</li>
+            <li><b>Confirm with your prayer mat.</b> Tap that you prayed, then point the camera at your mat. Layl Pro recognises it on the phone, marks the prayer, and the shield drops.</li>
             <li><b>Thirty minutes, then it lets go on its own.</b> Prayed or not, the shield releases half an hour after the prayer begins. It is a nudge, not a cage.</li>
             <li><b>Only a confirmed prayer counts</b> toward your streak. Nothing is inferred from movement or screen time.</li>
-            <li><b>On Android it is a nudge, not a shield.</b> Android gives no app the power to hold another one closed, so Layla Pro brings the prayer screen back instead and you can always step past it. The shield described here is the iPhone version.</li>
+            <li><b>On Android it is a nudge, not a shield.</b> Android gives no app the power to hold another one closed, so Layl Pro brings the prayer screen back instead and you can always step past it. The shield described here is the iPhone version.</li>
           </ul>
         </div>
         <div class="lock-steps" aria-label="The three ways the shield releases">
@@ -516,7 +576,7 @@ window.LAYLA = {
       <div class="copy">
         <p class="eyebrow">Tahajjud</p>
         <h2>You are not the only one awake.</h2>
-        <p class="lede">Layla Pro divides the night from Maghrib to Fajr into thirds and lights the last one, because that is when Tahajjud is best. Tap "I am praying Tahajjud" and a small blue light appears on a globe of the Earth at night, where other lights are glowing too.</p>
+        <p class="lede">Layl Pro divides the night from Maghrib to Fajr into thirds and lights the last one, because that is when Tahajjud is best. Tap "I am praying Tahajjud" and a small blue light appears on a globe of the Earth at night, where other lights are glowing too.</p>
         <ul class="points">
           <li><b>Each glow is a five-kilometre area, never a person.</b> Your exact location is never stored and never shared. A light stays for four hours, then fades on its own.</li>
           <li><b>The window is drawn, not listed.</b> Maghrib, the start of the last third, Fajr, and a countdown to the one that matters next.</li>
@@ -562,7 +622,7 @@ window.LAYLA = {
     <div class="two" style="align-items:start">
       <div class="copy">
         <ul class="points" style="margin:0">
-          <li><b>Add by code or by link.</b> The link opens straight into Layla Pro with the code filled in.</li>
+          <li><b>Add by code or by link.</b> The link opens straight into Layl Pro with the code filled in.</li>
           <li><b>Their day and their streak,</b> and how many prayers and Tahajjud nights they have kept this year.</li>
           <li><b>MashaAllah on milestones.</b> Six of them, and only six. Each sits on a friend's card for a week and invites one word.</li>
           <li><b>Send a verse.</b> Any card you saved from Mood, or one chosen by how they might be feeling, straight to a friend.</li>
@@ -604,7 +664,7 @@ window.LAYLA = {
     <div class="two">
       <div class="copy">
         <h3>Tasbih</h3>
-        <p class="lede">Tap too fast and Layla Pro asks you to take your time. The count is identical in every style; only what your thumb is looking at changes.</p>
+        <p class="lede">Tap too fast and Layl Pro asks you to take your time. The count is identical in every style; only what your thumb is looking at changes.</p>
         <div class="counters" aria-label="Counter styles"><span class="free">Ring</span><span class="free">Gold beads</span><span>Jade beads</span><span>Pearl beads</span><span>Amethyst beads</span><span>Rose quartz beads</span><span>Signet beads</span><span>Count on the mark</span></div>
         <h3 style="margin-top:1.4rem">Mood</h3>
         <p class="lede">Pick whatever is closest and turn a deck of verses and hadith chosen for it. Each verse is recited by Mishary Rashid Alafasy, and the recitation carries only the words on the card. Read why it fits, save it, share it, or send it to a friend.</p>
@@ -629,7 +689,7 @@ window.LAYLA = {
 <section class="quiet" id="sisters">
   <div class="wrap">
     <p class="eyebrow">For sisters</p>
-    <p class="note">If you chose "sister" when you set up the app, Layla Pro offers a prayer pause for the days of menstruation. While it is on, the days are simply not counted: nothing is recorded as missed, nothing is owed, and the streak carries on where it left off. Those days show as a neutral dash rather than a cross. The pause is never visible to friends or circles, and nothing about it is stored on their side. It is not shown to anyone who chose "brother".</p>
+    <p class="note">If you chose "sister" when you set up the app, Layl Pro offers a prayer pause for the days of menstruation. While it is on, the days are simply not counted: nothing is recorded as missed, nothing is owed, and the streak carries on where it left off. Those days show as a neutral dash rather than a cross. The pause is never visible to friends or circles, and nothing about it is stored on their side. It is not shown to anyone who chose "brother".</p>
   </div>
 </section>
 <div class="rule"></div>
@@ -738,7 +798,7 @@ window.LAYLA = {
     </div>
     <div class="panels">
       <figure><picture><source srcset="assets/store/01-keep-your-prayers.webp" type="image/webp"><img src="assets/store/01-keep-your-prayers.jpg" width="564" height="1212" loading="lazy" alt="Keep your prayers with you: prayer times, countdown and today's progress in one glance, on the Home screen with the globe"></picture><figcaption>Keep your prayers with you</figcaption></figure>
-      <figure><picture><source srcset="assets/store/02-say-how-you-feel.webp" type="image/webp"><img src="assets/store/02-say-how-you-feel.jpg" width="564" height="1212" loading="lazy" alt="Say how you feel: tell Layla Pro the feeling and it finds the words from the Qur'an and Sunnah"></picture><figcaption>Say how you feel</figcaption></figure>
+      <figure><picture><source srcset="assets/store/02-say-how-you-feel.webp" type="image/webp"><img src="assets/store/02-say-how-you-feel.jpg" width="564" height="1212" loading="lazy" alt="Say how you feel: tell Layl Pro the feeling and it finds the words from the Qur'an and Sunnah"></picture><figcaption>Say how you feel</figcaption></figure>
       <figure><picture><source srcset="assets/store/03-pray-tahajjud-together.webp" type="image/webp"><img src="assets/store/03-pray-tahajjud-together.jpg" width="564" height="1212" loading="lazy" alt="Pray Tahajjud together: every night prayer lights a point on the globe; spin it and see who is awake with you"></picture><figcaption>Pray Tahajjud together</figcaption></figure>
       <figure><picture><source srcset="assets/store/04-count-your-dhikr.webp" type="image/webp"><img src="assets/store/04-count-your-dhikr.jpg" width="564" height="1212" loading="lazy" alt="Count your dhikr: morning and evening routines, or any dhikr you choose, counted bead by bead"></picture><figcaption>Count your dhikr</figcaption></figure>
       <figure><picture><source srcset="assets/store/05-pray-first.webp" type="image/webp"><img src="assets/store/05-pray-first.jpg" width="564" height="1212" loading="lazy" alt="Pray first, scroll later: Instagram, TikTok and the rest wait behind a shield until the prayer is done; the camera scanning a prayer mat"></picture><figcaption>Pray first, scroll later</figcaption></figure>
@@ -755,14 +815,14 @@ window.LAYLA = {
       <figure class="maker-shot">
         <picture>
           <source srcset="assets/maker.webp" type="image/webp">
-          <img src="assets/maker.png" width="760" height="1280" loading="lazy" alt="The person who builds Layla Pro">
+          <img src="assets/maker.png" width="760" height="1280" loading="lazy" alt="The person who builds Layl Pro">
         </picture>
       </figure>
       <div class="copy">
         <p class="eyebrow">Who builds it</p>
         <h2>One person, every screen.</h2>
         <p class="bio"><b>Aden Zia</b> &mdash; a developer in Malaysia. This is the whole team.</p>
-        <p class="lede">Layla Pro is designed, written and maintained by one developer. The prayer times, the Qur&rsquo;an with its word-by-word timings, the prayer-mat scan, the globe and every pixel of this page come from the same pair of hands.</p>
+        <p class="lede">Layl Pro is designed, written and maintained by one developer. The prayer times, the Qur&rsquo;an with its word-by-word timings, the prayer-mat scan, the globe and every pixel of this page come from the same pair of hands.</p>
         <p class="lede">Nothing in it was decided in a meeting, and nothing waits on anyone else. If something is wrong, there is no support queue to disappear into. The person who reads your message is the person who writes the fix.</p>
         <a class="sign" href="https://github.com/adenzia04-ui/layla-pro/issues" rel="noopener">Say hello</a>
       </div>
@@ -775,7 +835,7 @@ window.LAYLA = {
   <div class="wrap">
     <picture><source srcset="assets/mark.webp" type="image/webp"><img src="assets/mark.png" width="179" height="360" loading="lazy" alt=""></picture>
     <h2>Keep your prayers with you.</h2>
-    <p id="get-note">Layla Pro is in review on the App Store and Google Play. Pick your phone, leave your email, and you will hear the day it lands.</p>
+    <p id="get-note">Layl Pro is in review on the App Store and Google Play. Pick your phone, leave your email, and you will hear the day it lands.</p>
 
     <div class="get-row">
       <a class="dl primary" href="#get" data-store>
@@ -798,16 +858,16 @@ window.LAYLA = {
 <footer>
   <div class="wrap">
     <div>
-      <div class="fmark"><picture><source srcset="assets/mark.webp" type="image/webp"><img src="assets/mark.png" width="179" height="360" loading="lazy" alt=""></picture>Layla Pro</div>
+      <div class="fmark"><picture><source srcset="assets/mark.webp" type="image/webp"><img src="assets/mark.png" width="179" height="360" loading="lazy" alt=""></picture>Layl Pro</div>
       <nav aria-label="Footer">
         <a href="https://github.com/adenzia04-ui/layla-pro/issues" rel="noopener" id="contact-link">Contact</a>
         <a href="#privacy">Privacy</a>
         <a href="add.html">Friend links</a>
       </nav>
-      <p style="margin-top:1.2rem">© 2026 Layla Pro. Earth imagery: NASA Visible Earth and Earth Observatory.</p>
+      <p style="margin-top:1.2rem">© 2026 Layl Pro. Earth imagery: NASA Visible Earth and Earth Observatory.</p>
     </div>
     <div class="built">
-      <p class="ar" lang="ar" dir="rtl">ليلى · اجعل صلاتك معك</p>
+      <p class="ar" lang="ar" dir="rtl">ليل · اجعل صلاتك معك</p>
       <p>Built for iPhone and Android.</p>
     </div>
   </div>
@@ -1051,5 +1111,7 @@ window.LAYLA = {
 })();
 </script>
 
+<script type="module" src="assets/day.js?v=1"></script>
+<script src="assets/phone.js?v=1" defer></script>
 </body>
 </html>
