@@ -248,7 +248,8 @@ function build() {
   const A0 = Math.PI * 1.08, A1 = -Math.PI * .08; // Fajr on the left, Isha on the right, over the top
   const dayArc = []; for (let i = 0; i <= 120; i++) { const a = lerp(A0, A1, i / 120); dayArc.push(new THREE.Vector3(Math.cos(a) * DR, Math.sin(a) * DR, 0)); }
   dial.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(dayArc), new THREE.LineBasicMaterial({ color: gold, transparent: true })));
-  const TIMES = [['Fajr', '05:52', 0], ['Sunrise', '07:04', .13], ['Dhuhr', '13:09', .46], ['Asr', '16:23', .67], ['Maghrib', '19:12', .87], ['Isha', '20:22', 1]];
+  const LT = window.LAYL_TIMES || {};
+  const TIMES = [['Fajr', LT.fajr || '05:52', 0], ['Sunrise', LT.rise || '07:04', .13], ['Dhuhr', LT.dhuhr || '13:09', .46], ['Asr', LT.asr || '16:23', .67], ['Maghrib', LT.maghrib || '19:12', .87], ['Isha', LT.isha || '20:22', 1]];
   const dialMarks = TIMES.map(([n, t, k]) => {
     const a = lerp(A0, A1, k), m = new THREE.Mesh(new THREE.SphereGeometry(.03, 20, 14), new THREE.MeshStandardMaterial({ color: ivory, emissive: 0x222222, transparent: true }));
     m.position.set(Math.cos(a) * DR, Math.sin(a) * DR, 0); dial.add(m);
@@ -258,7 +259,7 @@ function build() {
   });
   const dialSun = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow('rgba(255,250,236,1)', 'rgba(255,190,120,.45)'), transparent: true, depthWrite: false }));
   dialSun.scale.setScalar(.42); dial.add(dialSun);
-  const dialCentre = label([['Next', '500 34px Satoshi, sans-serif', 'rgba(247,243,236,.6)', 40], ['Dhuhr', '600 72px "Clash Display", sans-serif', '#f7f3ec', 100], ['in 1:42:07', '500 34px Satoshi, sans-serif', '#ffb48a', 156]], { w: 400, h: 190 });
+  const dialCentre = label([['Next', '500 34px Satoshi, sans-serif', 'rgba(247,243,236,.6)', 40], [LT.next || 'Dhuhr', '600 72px "Clash Display", sans-serif', '#f7f3ec', 100], [LT.inText || 'in 1 h 42 min', '500 34px Satoshi, sans-serif', '#ffb48a', 156]], { w: 400, h: 190 });
   dialCentre.scale.set(.78, .37, 1); dial.add(dialCentre);
 
   /* Dhuhr — the apps you chose, held behind a ring for thirty minutes */

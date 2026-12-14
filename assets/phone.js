@@ -1,6 +1,6 @@
 /* Live home screen: the visitor's own clock, date and prayer times. */
 (function(){
-const el=document.getElementById('livephone'); if(!el) return;
+const el=document.getElementById('livephone')||{set innerHTML(v){}};
 const TZ={"Asia/Kuala_Lumpur":[3.14,101.69,"Kuala Lumpur",20,18],"Asia/Kuching":[1.55,110.35,"Kuching",20,18],"Asia/Singapore":[1.35,103.82,"Singapore",20,18],"Asia/Jakarta":[-6.2,106.85,"Jakarta",20,18],"Asia/Brunei":[4.9,114.94,"Brunei",20,18],
 "Asia/Qatar":[25.29,51.53,"Doha",18.5,-90],"Asia/Dubai":[25.2,55.27,"Dubai",18.5,-90],"Asia/Riyadh":[24.71,46.68,"Riyadh",18.5,-90],"Asia/Kuwait":[29.38,47.99,"Kuwait",18.5,-90],"Asia/Bahrain":[26.23,50.59,"Manama",18.5,-90],"Asia/Muscat":[23.59,58.41,"Muscat",18.5,-90],"Asia/Baghdad":[33.31,44.36,"Baghdad"],"Asia/Tehran":[35.69,51.39,"Tehran"],
 "Asia/Karachi":[24.86,67.0,"Karachi"],"Asia/Kolkata":[28.61,77.21,"Delhi"],"Asia/Calcutta":[28.61,77.21,"Delhi"],"Asia/Dhaka":[23.81,90.41,"Dhaka"],"Asia/Manila":[14.6,120.98,"Manila"],"Asia/Tokyo":[35.68,139.69,"Tokyo"],
@@ -21,7 +21,7 @@ function times(day){
   let fajr=noon-T(fa),rise=noon-T(.833),set=noon+T(.833),isha=noon+T(ia),asr=noon+T(asrA);
   if(ia<0)isha=set+2/60+1.5; if(isNaN(fajr))fajr=rise-1.5; if(isNaN(isha))isha=set+1.5; set+=2/60;
   const at=h=>new Date(day.getFullYear(),day.getMonth(),day.getDate(),0,Math.round(h*60));
-  return {city:z[2],list:[['Fajr',at(fajr)],['Dhuhr',at(noon+1/60)],['Asr',at(asr)],['Maghrib',at(set)],['Isha',at(isha)]]};
+  return {rise:at(rise),city:z[2],list:[['Fajr',at(fajr)],['Dhuhr',at(noon+1/60)],['Asr',at(asr)],['Maghrib',at(set)],['Isha',at(isha)]]};
 }
 const hm=d=>{let h=d.getHours()%12||12;return h+':'+String(d.getMinutes()).padStart(2,'0')};
 const ap=d=>d.getHours()<12?'AM':'PM';
@@ -44,5 +44,11 @@ function draw(){
   <div class="lp__card"><p>${open?'TAHAJJUD IS OPEN NOW':'TAHAJJUD OPENS AT '+hm(third)+' '+ap(third)}</p><h4>${hm(third)} ${ap(third)} — ${hm(fj)} ${ap(fj)}</h4><span>${open?'The last third of the night has begun.':'The last third of the night.'}</span></div></div>
   <div class="lp__tabs"><span class="on">Home</span><span>Qur’an</span><span>Soul</span><span>Tahajjud</span></div></div>`;
 }
-draw(); setInterval(draw,15000);
+const h24=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function share(){const now=new Date(),t=times(now),tm=times(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1));
+ const L=t.list,i=L.findIndex(p=>p[1]>now),nx=i<0?['Fajr',tm.list[0][1]]:L[i],m=Math.round((nx[1]-now)/6e4);
+ window.LAYL_TIMES={fajr:h24(L[0][1]),rise:h24(t.rise),dhuhr:h24(L[1][1]),asr:h24(L[2][1]),maghrib:h24(L[3][1]),isha:h24(L[4][1]),next:nx[0],inText:'in '+(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min'};
+ const T=window.LAYL_TIMES,ids={fajr:T.fajr,dhuhr:T.dhuhr,asr:T.asr,maghrib:T.maghrib,isha:T.isha};
+ for(const k in ids){const b=document.querySelector('#'+k+' .ch__time b'); if(b)b.textContent=ids[k];}}
+share(); draw(); setInterval(()=>{share();draw();},15000);
 })();
