@@ -34,15 +34,21 @@ function draw(){
   const third=new Date(fj-(fj-mg)/3), open=now>=third&&now<fj;
   let date='',hij=''; try{date=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});const pt={};new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(now).forEach(x=>pt[x.type]=x.value);hij=pt.day+' '+pt.month+' '+String(pt.year).replace(/\D/g,'')+' AH';}catch(e){}
   const pos=i<0?100:Math.max(0,Math.min(100,i*25));
-  el.innerHTML=`<div class="lp"><div class="lp__earth"></div><div class="lp__bar"><span>${hm(now)}</span><i>▂▄▆ ᯤ ▭</i></div>
-  <div class="lp__in"><div class="lp__hi">Assalamu alaikum</div><div class="lp__name">Aden</div><div class="lp__date">${date}</div><div class="lp__hijri">${hij}</div>
+  el.innerHTML=`<div class="lp"><div class="lp__earth"></div>
+  <div class="lp__bar"><span>${hm(now)}</span><span class="lp__icons"><svg viewBox="0 0 18 12" width="4.4cqw"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="4.2cqw"><path d="M8 11.5l2.3-2.6a3.3 3.3 0 0 0-4.6 0z"/><path d="M3.6 6.9a6.2 6.2 0 0 1 8.8 0l-1.4 1.6a4.2 4.2 0 0 0-6 0z"/><path d="M1.2 4.3a9.6 9.6 0 0 1 13.6 0l-1.4 1.6a7.6 7.6 0 0 0-10.8 0z"/></svg><b class="lp__bat">64</b></span></div>
+  <div class="lp__in"><div class="lp__av"></div><div class="lp__hi">Assalamu alaikum</div><div class="lp__name">Aden</div><div class="lp__date">${date}</div><div class="lp__hijri">${hij}</div>
   <div class="lp__next">NEXT · ${next[0].toUpperCase()}</div>
   <div class="lp__row"><div class="lp__big">${hm(next[1])}<small>${ap(next[1])}</small></div><div class="lp__in2">in ${cd}</div></div>
   <div class="lp__line"><b style="left:calc(${pos}% - 1.1cqw)"></b></div>
   <div class="lp__times">${t.list.map((p,k)=>`<div class="${k===i?'on':''}">${p[0]}<b>${hm(p[1])}</b><i></i></div>`).join('')}</div>
-  <div class="lp__count">${t.city} · 0 of 5 today · 🔥 0 days</div>
-  <div class="lp__card"><p>${open?'TAHAJJUD IS OPEN NOW':'TAHAJJUD OPENS AT '+hm(third)+' '+ap(third)}</p><h4>${hm(third)} ${ap(third)} — ${hm(fj)} ${ap(fj)}</h4><span>${open?'The last third of the night has begun.':'The last third of the night.'}</span></div></div>
-  <div class="lp__tabs"><span class="on">Home</span><span>Qur’an</span><span>Soul</span><span>Tahajjud</span></div></div>`;
+  <div class="lp__count">0 of 5 today · 🔥 0 days</div>
+  <div class="lp__mf"><span>MAIN FEATURES</span><i></i></div>
+  <div class="lp__feat"><div><em><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></em>Prayer Times</div><div><em><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></em>Qibla</div><div><em><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.4"/><circle cx="16.5" cy="5.5" r="1.4"/><circle cx="18.8" cy="9.5" r="1.4"/><circle cx="7.5" cy="5.5" r="1.4"/><circle cx="5.2" cy="9.5" r="1.4"/><circle cx="6.5" cy="13.8" r="1.4"/><circle cx="17.5" cy="13.8" r="1.4"/><path d="M12 15v6M10 19h4"/></svg></em>Tasbih</div><div><em><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 2 4 1-2 1-4 1-7z"/></svg></em>Prayer Streak</div></div>
+  <div class="lp__card lp__card--t"><p>${open?'TAHAJJUD IS OPEN NOW':'TAHAJJUD OPENS AT '+hm(third)+' '+ap(third)}</p><h4>${hm(third)} ${ap(third)} — ${hm(fj)} ${ap(fj)}</h4><span>${open?'The last third of the night has begun.':'The last third of the night.'}</span><u><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></u></div>
+  <div class="lp__card lp__card--a"><p>${now.getHours()<12?'MORNING':'EVENING'} ADHKAR</p><h5>${now.getHours()<12?'Begin your day with remembrance':'End your day with remembrance'}</h5><s>▶</s></div>
+  <div class="lp__card lp__card--r"><p>CONTINUE READING</p><h5>Al-Mulk · Ayah 1</h5><q>ٱلْمُلْك</q></div>
+  </div>
+  <div class="lp__tabs"><span class="on"><svg viewBox="0 0 24 24" class="f"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</span><span><svg viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>Qur’an</span><span><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Soul</span><span><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Tahajjud</span></div></div>`;
 }
 const h24=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 function share(){const now=new Date(),t=times(now),tm=times(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1));
