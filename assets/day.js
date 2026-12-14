@@ -35,14 +35,14 @@ function dayPos() {
 
 // The sky at the middle of each chapter.
 const SKY = [
-  { d: -1,  top: '#070b1f', bot: '#2a2852', sun: -32, night: 1 },
-  { d: .5,  top: '#1b2452', bot: '#e3907c', sun: -4,  night: .55 },
-  { d: 1.5, top: '#4a8bd0', bot: '#d6ebf7', sun: 72,  night: 0 },
-  { d: 2.5, top: '#6a98c4', bot: '#f4d39c', sun: 30,  night: 0 },
-  { d: 3.5, top: '#2c1c4b', bot: '#ff8b5e', sun: -1,  night: .3 },
-  { d: 4.5, top: '#0b1030', bot: '#22305f', sun: -18, night: .9 },
-  { d: 5.5, top: '#03050d', bot: '#0a1430', sun: -40, night: 1 },
-  { d: 7,   top: '#05070f', bot: '#0d1430', sun: -40, night: 1 },
+  { d: -1,  top: '#060d1b', bot: '#0d1830', sun: -32, night: 1 },
+  { d: .5,  top: '#070f22', bot: '#2b2442', sun: -4,  night: .8 },
+  { d: 1.5, top: '#08142b', bot: '#1d3352', sun: 72,  night: .55 },
+  { d: 2.5, top: '#0a1428', bot: '#3a2f2a', sun: 30,  night: .6 },
+  { d: 3.5, top: '#0b0f24', bot: '#3e2335', sun: -1,  night: .75 },
+  { d: 4.5, top: '#050a18', bot: '#0e1731', sun: -18, night: .95 },
+  { d: 5.5, top: '#03060f', bot: '#0a1228', sun: -40, night: 1 },
+  { d: 7,   top: '#060d1b', bot: '#060d1b', sun: -40, night: 1 },
 ];
 const cA = new THREE.Color(), cB = new THREE.Color();
 function skyAt(d) {
@@ -62,7 +62,7 @@ function pageState(d) {
   const s = skyAt(d);
   sky.style.setProperty('--sky-top', s.top);
   sky.style.setProperty('--sky-bot', s.bot);
-  const tone = d > 1.05 && d < 2.95 ? 'light' : 'dark';
+  const tone = 'dark';
   if (tone !== lastTone) { dayline.dataset.tone = tone; lastTone = tone; }
   sky.style.opacity = d > -0.35 && d < 5.95 ? 1 : 0;
   const ch = d < 0 ? -1 : Math.min(5, Math.floor(d));

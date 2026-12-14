@@ -27,3 +27,9 @@
 .dayline .ch p{font-size:15.5px;line-height:1.5}
 }
 @media (prefers-reduced-motion:reduce){.dayline .ch__text>*{opacity:1;transform:none;transition:none}}
+.dayline .ch__time b{color:#d9b26a}
+.dayline .ch__time span{color:rgba(217,178,106,.75)}
+.dayline .ch h2{color:#f6f1e7}
+.dayline .ch p{color:rgba(246,241,231,.72)}
+.dayline .ch__facts li{border-color:rgba(217,178,106,.35);color:#f6f1e7}
+@media (max-width:860px){.dayline .ch__text{background:rgba(6,13,27,.6)!important;border-color:rgba(217,178,106,.18)!important}}
