@@ -1,9 +1,11 @@
-/* Real-iPhone look for every phone on the page: thin titanium rim, screen fills edge to edge */
-.device{position:relative;padding:0!important;border-radius:3rem!important;overflow:hidden;background:#000!important;border:5px solid #2b2e33;outline:1.5px solid #8d929a;outline-offset:0;box-shadow:inset 0 0 0 2px #000,0 40px 70px -30px rgba(0,0,0,.95)!important;box-sizing:border-box}
-.device picture,.device>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;display:block;border-radius:0!important}
-.device picture img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:top center;border-radius:0!important;display:block}
-.device.livephone::before{content:"";position:absolute;top:2.2%;left:50%;transform:translateX(-50%);width:30%;height:3.6%;border-radius:999px;background:#000;z-index:3}
-.device .lp{border-radius:0!important}
+/* iPhone 16 Pro style frame: titanium rim, slim black bezel, proportional corners, Dynamic Island */
+.device{position:relative;padding:3.4%!important;border-radius:15% / 7%!important;background:#050505!important;border:none!important;outline:none!important;
+box-shadow:0 0 0 2px #6e737b,0 0 0 3px #2a2c30,inset 0 0 0 1px #1a1a1a,0 45px 80px -35px rgba(0,0,0,.95)!important;box-sizing:border-box;overflow:visible}
+.device>picture,.device>img,.device>.lp{position:relative!important;inset:auto;display:block;width:100%!important;height:100%!important;border-radius:12% / 5.6%!important;overflow:hidden}
+.device picture img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:top center;border-radius:inherit!important;display:block}
+.device::before{content:"";position:absolute;top:4.6%;left:50%;transform:translateX(-50%);width:29%;height:3.2%;border-radius:999px;background:#000;z-index:3}
+.device::after{content:"";position:absolute;right:-4px;top:24%;width:3px;height:11%;border-radius:0 2px 2px 0;background:#5d6168;box-shadow:-1px 0 0 #2a2c30}
+.livephone{padding:3.4%!important}
 /* the live home screen */
 .livephone{background:#05070f!important}
 .lp{position:relative;width:100%;height:100%;border-radius:2.45rem;overflow:hidden;background:#04060d;color:#f3efe6;font-family:Inter,system-ui,sans-serif;container-type:inline-size}
