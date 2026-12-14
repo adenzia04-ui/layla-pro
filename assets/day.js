@@ -1,4 +1,4 @@
-/* Layla Pro — "One day".
+/* Layl Pro — "One day".
  *
  * Scrolling the page is living through one day. A single number `d` says
  * where in it you are: -1 is the hour before Fajr (the hero), 0..5 are the
@@ -99,7 +99,7 @@ function pageState(d) {
       if (res.ok) {
         const store = form.platform.value === 'ios' ? 'the App Store' : 'Google Play';
         form.classList.add('is-done');
-        say(`You are on the list. I will email ${email} the day Layla Pro is on ${store}.`);
+        say(`You are on the list. I will email ${email} the day Layl Pro is on ${store}.`);
         form.email.value = '';
       } else say(res.status === 400 ? 'That email does not look right. Check it and try again.' : 'Something went wrong on my side. Please try again in a minute.', true);
     } catch { say('Could not reach the waitlist. Check your connection and try again.', true); }
