@@ -1,0 +1,29 @@
+/* The scroll-through-a-day animation (moved here from /3d). Scoped to .dayline. */
+.d3sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s ease;background:linear-gradient(180deg,var(--sky-top,#0b1430),var(--sky-bot,#3b3566))}
+.d3sky canvas{width:100%;height:100%;display:block}
+.hero,.strip,main>section,footer{position:relative;z-index:1}
+.dayline{position:relative;z-index:1;--d-fg:#f7f3ec;--d-fg2:rgba(247,243,236,.74);--d-line:rgba(247,243,236,.18);--d-display:"Clash Display","Avenir Next",system-ui,sans-serif;--d-body:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif;--d-ease:cubic-bezier(.22,.8,.2,1);color:var(--d-fg);font-family:var(--d-body);transition:color .6s ease}
+.dayline[data-tone="light"]{--d-fg:#14182a;--d-fg2:rgba(20,24,42,.74);--d-line:rgba(20,24,42,.16)}
+.dayline .ch{min-height:150vh;padding:0 clamp(20px,5vw,72px)}
+.dayline .ch__text{position:sticky;top:18vh;max-width:480px;display:grid;gap:20px;padding:30px 0 60px}
+.dayline .ch__time{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0}
+.dayline .ch__time b{font:500 clamp(64px,9vw,128px)/.85 var(--d-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.dayline .ch__time span{font:600 15px/1.2 var(--d-body);letter-spacing:.14em;text-transform:uppercase;color:var(--d-fg2)}
+.dayline .ch__time i{font:400 22px/1 "Amiri",serif;letter-spacing:0;font-style:normal;margin-left:6px;text-transform:none}
+.dayline .ch h2{margin:0;font:500 clamp(32px,3.6vw,50px)/1.05 var(--d-display);letter-spacing:-.02em;text-wrap:balance;color:var(--d-fg)}
+.dayline .ch p{margin:0;color:var(--d-fg2)}
+.dayline .ch__facts{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dayline .ch__facts li{font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--d-line);color:var(--d-fg)}
+.dayline .ch__text>*{opacity:.25;transform:translateY(14px);transition:opacity .8s var(--d-ease),transform .9s var(--d-ease)}
+.dayline .ch.is-here .ch__text>*{opacity:1;transform:none}
+.dayline #night{min-height:190vh}
+@media (max-width:860px){
+.dayline .ch{min-height:170vh}
+.dayline .ch__text{top:44svh;margin-top:44svh;padding:22px 20px 24px;border-radius:26px;gap:12px;background:rgba(10,14,32,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12)}
+.dayline[data-tone="light"] .ch__text{background:rgba(255,255,255,.5);border-color:rgba(20,24,42,.1)}
+.dayline .ch__facts{display:none}
+.dayline .ch__time b{font-size:56px}
+.dayline .ch h2{font-size:28px}
+.dayline .ch p{font-size:15.5px;line-height:1.5}
+}
+@media (prefers-reduced-motion:reduce){.dayline .ch__text>*{opacity:1;transform:none;transition:none}}
