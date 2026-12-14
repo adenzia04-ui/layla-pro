@@ -1,10 +1,12 @@
-/* iPhone 16 Pro style frame: titanium rim, slim black bezel, proportional corners, Dynamic Island */
-.device{position:relative;padding:0!important;border-radius:15% / 7%!important;background:#050505!important;border:none!important;outline:none!important;
-box-shadow:0 0 0 2px #6e737b,0 0 0 3px #2a2c30,inset 0 0 0 1px #1a1a1a,0 45px 80px -35px rgba(0,0,0,.95)!important;box-sizing:border-box;overflow:visible}
-.device>picture,.device>img,.device>.lp{position:absolute!important;top:1.6%;bottom:1.6%;left:3.4%;right:3.4%;width:auto!important;height:auto!important;display:block;border-radius:12% / 5.6%!important;overflow:hidden}
+/* iPhone 16 Pro frame. Sizes in cqw (percent of the phone's width) so every phone keeps the real proportions. */
+.device{container-type:inline-size;position:relative;padding:0!important;border:none!important;outline:none!important;overflow:visible;box-sizing:border-box;
+border-radius:14.5% / 6.7%!important;background:#000!important;
+box-shadow:0 0 0 1.5px #1b1c1f,0 0 0 4px #8b9097,0 0 0 5px #4b4f55,0 45px 80px -30px rgba(0,0,0,.95)!important}
+.device>picture,.device>img,.device>.lp{position:absolute!important;inset:2.6cqw!important;width:auto!important;height:auto!important;display:block;border-radius:12cqw!important;overflow:hidden}
 .device picture img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:top center;border-radius:inherit!important;display:block}
-.device::before{content:"";position:absolute;top:4.6%;left:50%;transform:translateX(-50%);width:29%;height:3.2%;border-radius:999px;background:#000;z-index:3}
-.device::after{content:"";position:absolute;right:-4px;top:24%;width:3px;height:11%;border-radius:0 2px 2px 0;background:#5d6168;box-shadow:-1px 0 0 #2a2c30}
+.device::before{content:"";position:absolute;top:5.2cqw;left:50%;transform:translateX(-50%);width:29cqw;height:8.4cqw;border-radius:999px;background:#000;z-index:5}
+.device::after{content:"";position:absolute;top:24cqw;left:-2.5cqw;right:-2.5cqw;height:44cqw;pointer-events:none;
+background:linear-gradient(#6f747b,#9aa0a7 50%,#6f747b) left 0 top 0/1cqw 7cqw no-repeat,linear-gradient(#6f747b,#9aa0a7 50%,#6f747b) left 0 top 12cqw/1cqw 13cqw no-repeat,linear-gradient(#6f747b,#9aa0a7 50%,#6f747b) left 0 top 28cqw/1cqw 13cqw no-repeat,linear-gradient(#6f747b,#9aa0a7 50%,#6f747b) right 0 top 14cqw/1cqw 20cqw no-repeat}
 /* the live home screen, copied from the app */
 .livephone{background:#05070f!important}
 .lp{position:relative;width:100%;height:100%;overflow:hidden;background:#03050b;color:#f3efe6;font-family:Inter,system-ui,sans-serif;container-type:inline-size}
