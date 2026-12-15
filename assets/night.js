@@ -105,7 +105,7 @@ function build(renderer) {
   /* gold prayer ring with live times */
   const T = window.LAYL_TIMES || {};
   const PR = [['Fajr', T.fajr || '05:52'], ['Dhuhr', T.dhuhr || '13:09'], ['Asr', T.asr || '16:23'], ['Maghrib', T.maghrib || '19:12'], ['Isha', T.isha || '20:22'], ['Tahajjud', 'last third']];
-  const ring = new THREE.Group(); world.add(ring);
+  const ring = new THREE.Group(); ring.visible = false;
   const RR = 1.6;
   ring.add(new THREE.Mesh(new THREE.TorusGeometry(RR, .004, 8, 256), new THREE.MeshBasicMaterial({ color: 0xd9b26a, transparent: true, opacity: .5 })));
   const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
