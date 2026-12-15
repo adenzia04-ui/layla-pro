@@ -60,16 +60,16 @@ function build(renderer) {
       'uniform sampler2D day,night,spec;uniform vec3 sun;uniform float glow;varying vec2 vU;varying vec3 vN;varying vec3 vV;',
       'void main(){vec3 N=normalize(vN),L=normalize(sun),V=normalize(vV);float l=dot(N,L);',
       'float m=smoothstep(-.08,.14,l);',
-      'vec3 d=texture2D(day,vU).rgb;d=pow(d,vec3(1.08))*1.12;',
+      'vec3 d=texture2D(day,vU).rgb;d=pow(d,vec3(.92))*1.35;',
       'float w=texture2D(spec,vU).r;',
       'vec3 H=normalize(L+V);float sp=pow(max(dot(N,H),0.),60.)*w*.55;',
       'vec3 lit=d*(.08+1.05*pow(max(l,0.),.75))+vec3(1.,.95,.85)*sp*max(l,0.);',
-      'vec3 n=texture2D(night,vU).rgb;vec3 city=pow(n,vec3(1.6))*vec3(1.,.78,.45)*(1.4+glow*1.2);',
-      'vec3 dark=d*.025+vec3(.004,.008,.02)+city;',
+      'vec3 n=texture2D(night,vU).rgb;vec3 city=pow(n,vec3(1.6))*vec3(1.,.78,.45)*(2.2+glow*1.5);',
+      'vec3 dark=d*vec3(.05,.07,.12)+vec3(.006,.012,.03)+city;',
       'vec3 col=mix(dark,lit,m);',
       'float tw=exp(-pow(l/.09,2.));col+=vec3(.9,.45,.18)*tw*.10*(1.-w*.5);',
       'float f=pow(1.-max(dot(N,V),0.),2.5);float day=smoothstep(-.25,.4,l);',
-      'col=mix(col,vec3(.42,.66,1.),f*.55*day);',
+      'col+=vec3(.25,.45,.85)*.10*day;col=mix(col,vec3(.5,.72,1.),f*.6*day);',
       'gl_FragColor=vec4(col,1.);}'].join('\n') });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMat);
   earth.rotation.z = .41; world.add(earth);
@@ -82,7 +82,7 @@ function build(renderer) {
     transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
     uniforms: { sun: earthMat.uniforms.sun },
     vertexShader: 'varying vec3 vN;varying vec3 vW;void main(){vN=normalize(normalMatrix*normal);vW=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'uniform vec3 sun;varying vec3 vN;varying vec3 vW;void main(){float r=1.-abs(dot(vN,vec3(0,0,1.)));float i=pow(r,6.)*3.;float lit=smoothstep(-.35,.35,dot(vW,normalize(sun)));gl_FragColor=vec4(vec3(.35,.6,1.)*i*(.12+.88*lit),1.);}' }));
+    fragmentShader: 'uniform vec3 sun;varying vec3 vN;varying vec3 vW;void main(){float r=1.-abs(dot(vN,vec3(0,0,1.)));float i=pow(r,6.)*3.;float lit=smoothstep(-.35,.35,dot(vW,normalize(sun)));gl_FragColor=vec4(vec3(.35,.6,1.)*i*(.04+.96*lit),1.);}' }));
   world.add(atm);
 
   /* Tahajjud lights: gold points over places where people pray, shown only on the night side */
