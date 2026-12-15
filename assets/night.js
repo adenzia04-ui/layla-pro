@@ -145,10 +145,10 @@ function build(renderer) {
     const sunA = lerp(K[ki], K[ki + 1], smooth(k - ki));
     sunV.set(Math.sin(sunA), .22, Math.cos(sunA)).normalize();
     earthMat.uniforms.sun.value.copy(sunV);
-    sunS.position.copy(sunV).multiplyScalar(18); sunS.material.opacity = clamp(.9 - Math.max(0, sd - 3.4) * .7, 0, .9);
+    sunS.position.copy(sunV).multiplyScalar(18); sunS.material.opacity = clamp(.9 - Math.max(0, sd - 3.0) * 1.3, 0, .9);
     earth.rotation.y = -1.2 + sd * .55 + t * .012; clouds.rotation.y = t * .004;
     const night = smooth(clamp(sd - 4.6));
-    earth.rotation.y -= night * 1.0;
+    earth.rotation.y += night * 1.35;
     earthMat.uniforms.glow.value = night; lightMat.uniforms.uT.value = t; lightMat.uniforms.uOn.value = night; starMat.uniforms.uT.value = t;
     // the Earth sits right of the text, then comes to the centre for the night
     const tx = narrow() ? 0 : lerp(1.4, .2, night), ty = narrow() ? lerp(-.3, -.4, night) : 0, ts = narrow() ? .78 : lerp(1, 1.3, night);
