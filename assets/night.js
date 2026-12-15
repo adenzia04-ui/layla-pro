@@ -54,23 +54,35 @@ function build(renderer) {
   /* the Earth */
   const world = new THREE.Group(); scene.add(world);
   const earthMat = new THREE.ShaderMaterial({
-    uniforms: { day: { value: tex('earth-day.webp') }, night: { value: tex('earth-night.webp') }, sun: { value: new THREE.Vector3(1, 0, 0) }, glow: { value: 0 } },
+    uniforms: { day: { value: tex('earth2-day.jpg') }, night: { value: tex('earth2-night.png') }, spec: { value: tex('earth2-spec.jpg') }, sun: { value: new THREE.Vector3(1, 0, 0) }, glow: { value: 0 } },
     vertexShader: 'varying vec2 vU;varying vec3 vN;varying vec3 vV;void main(){vU=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}',
     fragmentShader: [
-      'uniform sampler2D day,night;uniform vec3 sun;uniform float glow;varying vec2 vU;varying vec3 vN;varying vec3 vV;',
-      'void main(){float l=dot(normalize(vN),normalize(sun));float m=smoothstep(-.12,.22,l);',
-      'vec3 d=texture2D(day,vU).rgb;float g=dot(d,vec3(.3,.59,.11));d=mix(vec3(g),d,.7)*vec3(.75,.8,.95)*1.05;',
-      'vec3 n=texture2D(night,vU).rgb;float c=dot(n,vec3(.33));vec3 city=vec3(1.,.74,.36)*pow(c,1.4)*(1.6+glow*1.6);',
-      'vec3 col=mix(city+vec3(.006,.012,.03),d*(.25+.75*max(l,0.)),m);',
-      'float tw=smoothstep(.22,0.,abs(l));col+=vec3(.85,.55,.25)*tw*.18;',
-      'float f=pow(1.-max(dot(normalize(vN),vV),0.),3.);col+=mix(vec3(.3,.45,.85),vec3(.95,.72,.4),.45)*f*.45;',
+      'uniform sampler2D day,night,spec;uniform vec3 sun;uniform float glow;varying vec2 vU;varying vec3 vN;varying vec3 vV;',
+      'void main(){vec3 N=normalize(vN),L=normalize(sun),V=normalize(vV);float l=dot(N,L);',
+      'float m=smoothstep(-.08,.14,l);',
+      'vec3 d=texture2D(day,vU).rgb;d=pow(d,vec3(1.08))*1.12;',
+      'float w=texture2D(spec,vU).r;',
+      'vec3 H=normalize(L+V);float sp=pow(max(dot(N,H),0.),60.)*w*.55;',
+      'vec3 lit=d*(.04+.96*max(l,0.))+vec3(1.,.95,.85)*sp*max(l,0.);',
+      'vec3 n=texture2D(night,vU).rgb;vec3 city=pow(n,vec3(1.6))*vec3(1.,.78,.45)*(1.4+glow*1.2);',
+      'vec3 dark=d*.025+vec3(.004,.008,.02)+city;',
+      'vec3 col=mix(dark,lit,m);',
+      'float tw=exp(-pow(l/.09,2.));col+=vec3(.9,.45,.18)*tw*.10*(1.-w*.5);',
+      'float f=pow(1.-max(dot(N,V),0.),2.5);float day=smoothstep(-.25,.4,l);',
+      'col=mix(col,vec3(.42,.66,1.),f*.55*day);',
       'gl_FragColor=vec4(col,1.);}'].join('\n') });
-  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), earthMat);
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMat);
   earth.rotation.z = .41; world.add(earth);
-  const atm = new THREE.Mesh(new THREE.SphereGeometry(1.12, 40, 40), new THREE.ShaderMaterial({
+  const cloudMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+    uniforms: { map: { value: tex('earth2-clouds.png') }, sun: earthMat.uniforms.sun },
+    vertexShader: 'varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'uniform sampler2D map;uniform vec3 sun;varying vec2 vU;varying vec3 vN;void main(){float c=texture2D(map,vU).r;float l=dot(normalize(vN),normalize(sun));float lit=smoothstep(-.1,.3,l);gl_FragColor=vec4(vec3(1.)*(.05+.95*lit),c*.75*(.08+.92*lit));}' });
+  const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.008, 72, 72), cloudMat); earth.add(clouds);
+  const atm = new THREE.Mesh(new THREE.SphereGeometry(1.035, 64, 64), new THREE.ShaderMaterial({
     transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: 'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'varying vec3 vN;void main(){float i=pow(max(.72-dot(vN,vec3(0,0,1.)),0.),3.);gl_FragColor=vec4(vec3(.35,.5,.95)*i*.55+vec3(.95,.7,.35)*i*.3,i*.6);}' }));
+    uniforms: { sun: earthMat.uniforms.sun },
+    vertexShader: 'varying vec3 vN;varying vec3 vW;void main(){vN=normalize(normalMatrix*normal);vW=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'uniform vec3 sun;varying vec3 vN;varying vec3 vW;void main(){float r=1.-abs(dot(vN,vec3(0,0,1.)));float i=pow(r,6.)*3.;float lit=smoothstep(-.35,.35,dot(vW,normalize(sun)));gl_FragColor=vec4(vec3(.35,.6,1.)*i*(.12+.88*lit),1.);}' }));
   world.add(atm);
 
   /* Tahajjud lights: gold points over places where people pray, shown only on the night side */
@@ -133,7 +145,7 @@ function build(renderer) {
     sunV.set(-Math.cos(sunA), .25, Math.sin(sunA) * .9 + .15).normalize();
     earthMat.uniforms.sun.value.copy(sunV);
     sunS.position.copy(sunV).multiplyScalar(18); sunS.material.opacity = clamp(.9 - Math.max(0, sd - 3.4) * .7, 0, .9);
-    earth.rotation.y = -1.2 + sd * .55 + t * .012;
+    earth.rotation.y = -1.2 + sd * .55 + t * .012; clouds.rotation.y = t * .004;
     const night = smooth(clamp(sd - 4.6));
     earthMat.uniforms.glow.value = night; lightMat.uniforms.uT.value = t; lightMat.uniforms.uOn.value = night; starMat.uniforms.uT.value = t;
     // the Earth sits right of the text, then comes to the centre for the night
