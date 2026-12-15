@@ -54,10 +54,10 @@ function build(renderer) {
   /* the Earth */
   const world = new THREE.Group(); scene.add(world);
   const earthMat = new THREE.ShaderMaterial({
-    uniforms: { day: { value: tex('earth2-day.jpg') }, night: { value: tex('earth2-night.png') }, spec: { value: tex('earth2-spec.jpg') }, sun: { value: new THREE.Vector3(1, 0, 0) }, glow: { value: 0 } },
+    uniforms: { day: { value: tex('earth2-day.jpg') }, night: { value: tex('earth2-night.png') }, spec: { value: tex('earth2-spec.jpg') }, sun: { value: new THREE.Vector3(1, 0, 0) }, glow: { value: 0 }, uT: { value: 0 } },
     vertexShader: 'varying vec2 vU;varying vec3 vN;varying vec3 vV;void main(){vU=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}',
     fragmentShader: [
-      'uniform sampler2D day,night,spec;uniform vec3 sun;uniform float glow;varying vec2 vU;varying vec3 vN;varying vec3 vV;',
+      'uniform sampler2D day,night,spec;uniform vec3 sun;uniform float glow,uT;varying vec2 vU;varying vec3 vN;varying vec3 vV;',
       'void main(){vec3 N=normalize(vN),L=normalize(sun),V=normalize(vV);float l=dot(N,L);',
       'float m=smoothstep(-.08,.14,l);',
       'vec3 d=texture2D(day,vU).rgb;d=pow(d,vec3(.92))*1.35;',
@@ -67,7 +67,7 @@ function build(renderer) {
       'vec3 n=texture2D(night,vU).rgb;vec3 city=pow(n,vec3(1.6))*vec3(1.,.78,.45)*(2.2+glow*1.5);',
       'vec3 dark=d*vec3(.05,.07,.12)+vec3(.006,.012,.03)+city;',
       'vec3 col=mix(dark,lit,m);',
-      'float tw=exp(-pow(l/.09,2.));col+=vec3(.9,.45,.18)*tw*.10*(1.-w*.5);',
+      'float ln=exp(-pow(l/.018,2.)),gw=exp(-pow(l/.11,2.));float bead=pow(.5+.5*sin(vU.y*70.-uT*1.6),6.);vec3 gold=vec3(1.,.78,.38);col+=gold*(gw*.16+ln*(.55+1.1*bead));',
       'float f=pow(1.-max(dot(N,V),0.),2.5);float day=smoothstep(.0,.5,l);',
       'col+=vec3(.25,.45,.85)*.10*day;col=mix(col,vec3(.5,.72,1.),f*.6*day);',
       'gl_FragColor=vec4(col,1.);}'].join('\n') });
@@ -149,7 +149,7 @@ function build(renderer) {
     earth.rotation.y = -1.2 + sd * .55 + t * .012; clouds.rotation.y = t * .004;
     const night = smooth(clamp(sd - 4.6));
     earth.rotation.y += night * 1.35;
-    earthMat.uniforms.glow.value = night; lightMat.uniforms.uT.value = t; lightMat.uniforms.uOn.value = night; starMat.uniforms.uT.value = t;
+    earthMat.uniforms.glow.value = night; earthMat.uniforms.uT.value = t; lightMat.uniforms.uT.value = t; lightMat.uniforms.uOn.value = night; starMat.uniforms.uT.value = t;
     // the Earth sits right of the text, then comes to the centre for the night
     const tx = narrow() ? 0 : lerp(1.4, .2, night), ty = narrow() ? lerp(-.3, -.4, night) : 0, ts = narrow() ? .78 : lerp(1, 1.3, night);
     wx = lerp(wx, tx, .08); wy = lerp(wy, ty, .08); ws = lerp(ws, ts, .08);
