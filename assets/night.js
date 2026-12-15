@@ -24,13 +24,13 @@ function pageState(d) {
 
 if (chapters.length && canvas) {
   let renderer = null;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { renderer = null; }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !narrow(), alpha: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
   if (!renderer) { const l = () => { pageState(dayPos()); requestAnimationFrame(l); }; l(); }
   else build(renderer);
 }
 
 function build(renderer) {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, narrow() ? 1.25 : 1.75));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 100);
@@ -65,9 +65,9 @@ function build(renderer) {
       'float tw=smoothstep(.22,0.,abs(l));col+=vec3(.85,.55,.25)*tw*.18;',
       'float f=pow(1.-max(dot(normalize(vN),vV),0.),3.);col+=mix(vec3(.3,.45,.85),vec3(.95,.72,.4),.45)*f*.45;',
       'gl_FragColor=vec4(col,1.);}'].join('\n') });
-  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMat);
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), earthMat);
   earth.rotation.z = .41; world.add(earth);
-  const atm = new THREE.Mesh(new THREE.SphereGeometry(1.12, 64, 64), new THREE.ShaderMaterial({
+  const atm = new THREE.Mesh(new THREE.SphereGeometry(1.12, 40, 40), new THREE.ShaderMaterial({
     transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: 'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: 'varying vec3 vN;void main(){float i=pow(max(.72-dot(vN,vec3(0,0,1.)),0.),3.);gl_FragColor=vec4(vec3(.35,.5,.95)*i*.55+vec3(.95,.7,.35)*i*.3,i*.6);}' }));
@@ -125,6 +125,8 @@ function build(renderer) {
   let sd = dayPos(), wx = narrow() ? 0 : 1.35, wy = 0, ws = 1;
   const t0 = performance.now(), sunV = new THREE.Vector3();
   function frame(now) {
+    const r0 = dayline.getBoundingClientRect();
+    if (r0.bottom < -innerHeight || r0.top > innerHeight * 2) { sky.style.opacity = 0; requestAnimationFrame(frame); return; }
     const t = (now - t0) / 1000, d = dayPos(); sd += (d - sd) * (reduce ? 1 : .08); pageState(d);
     // the sun: rising at Fajr, high at Dhuhr, low at Asr, setting at Maghrib, behind the Earth for Isha and the night
     const sunA = lerp(.35, 4.4, clamp((sd + .2) / 5.6));
@@ -146,7 +148,8 @@ function build(renderer) {
       m.dot.scale.setScalar(lerp(m.dot.scale.x, on ? .34 : .13, .12));
       m.l.material.opacity = lerp(m.l.material.opacity, on ? 1 : .55, .1);
     });
-    renderer.render(scene, cam); requestAnimationFrame(frame);
+    if (sky.style.opacity !== '0') renderer.render(scene, cam);
+    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 }
