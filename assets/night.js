@@ -68,7 +68,7 @@ function build(renderer) {
       'vec3 dark=d*vec3(.05,.07,.12)+vec3(.006,.012,.03)+city;',
       'vec3 col=mix(dark,lit,m);',
       'float tw=exp(-pow(l/.09,2.));col+=vec3(.9,.45,.18)*tw*.10*(1.-w*.5);',
-      'float f=pow(1.-max(dot(N,V),0.),2.5);float day=smoothstep(-.25,.4,l);',
+      'float f=pow(1.-max(dot(N,V),0.),2.5);float day=smoothstep(.0,.5,l);',
       'col+=vec3(.25,.45,.85)*.10*day;col=mix(col,vec3(.5,.72,1.),f*.6*day);',
       'gl_FragColor=vec4(col,1.);}'].join('\n') });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMat);
@@ -82,7 +82,7 @@ function build(renderer) {
     transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
     uniforms: { sun: earthMat.uniforms.sun },
     vertexShader: 'varying vec3 vN;varying vec3 vW;void main(){vN=normalize(normalMatrix*normal);vW=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'uniform vec3 sun;varying vec3 vN;varying vec3 vW;void main(){float r=1.-abs(dot(vN,vec3(0,0,1.)));float i=pow(r,6.)*3.;float lit=smoothstep(-.35,.35,dot(vW,normalize(sun)));gl_FragColor=vec4(vec3(.35,.6,1.)*i*(.04+.96*lit),1.);}' }));
+    fragmentShader: 'uniform vec3 sun;varying vec3 vN;varying vec3 vW;void main(){float r=1.-abs(dot(vN,vec3(0,0,1.)));float i=pow(r,6.)*3.;float lit=smoothstep(-.05,.55,dot(vW,normalize(sun)));gl_FragColor=vec4(vec3(.35,.6,1.)*i*(.04+.96*lit),1.);}' }));
   world.add(atm);
 
   /* Tahajjud lights: gold points over places where people pray, shown only on the night side */
@@ -148,6 +148,7 @@ function build(renderer) {
     sunS.position.copy(sunV).multiplyScalar(18); sunS.material.opacity = clamp(.9 - Math.max(0, sd - 3.4) * .7, 0, .9);
     earth.rotation.y = -1.2 + sd * .55 + t * .012; clouds.rotation.y = t * .004;
     const night = smooth(clamp(sd - 4.6));
+    earth.rotation.y -= night * 1.0;
     earthMat.uniforms.glow.value = night; lightMat.uniforms.uT.value = t; lightMat.uniforms.uOn.value = night; starMat.uniforms.uT.value = t;
     // the Earth sits right of the text, then comes to the centre for the night
     const tx = narrow() ? 0 : lerp(1.4, .2, night), ty = narrow() ? lerp(-.3, -.4, night) : 0, ts = narrow() ? .78 : lerp(1, 1.3, night);
