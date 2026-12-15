@@ -24,13 +24,13 @@ function pageState(d) {
 
 if (chapters.length && canvas) {
   let renderer = null;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !narrow(), alpha: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: innerWidth >= 860, alpha: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
   if (!renderer) { const l = () => { pageState(dayPos()); requestAnimationFrame(l); }; l(); }
   else build(renderer);
 }
 
 function build(renderer) {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, narrow() ? 1.25 : 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 860 ? 1.25 : 1.75));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 100);
