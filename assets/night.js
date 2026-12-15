@@ -63,7 +63,7 @@ function build(renderer) {
       'vec3 d=texture2D(day,vU).rgb;d=pow(d,vec3(1.08))*1.12;',
       'float w=texture2D(spec,vU).r;',
       'vec3 H=normalize(L+V);float sp=pow(max(dot(N,H),0.),60.)*w*.55;',
-      'vec3 lit=d*(.04+.96*max(l,0.))+vec3(1.,.95,.85)*sp*max(l,0.);',
+      'vec3 lit=d*(.08+1.05*pow(max(l,0.),.75))+vec3(1.,.95,.85)*sp*max(l,0.);',
       'vec3 n=texture2D(night,vU).rgb;vec3 city=pow(n,vec3(1.6))*vec3(1.,.78,.45)*(1.4+glow*1.2);',
       'vec3 dark=d*.025+vec3(.004,.008,.02)+city;',
       'vec3 col=mix(dark,lit,m);',
@@ -76,7 +76,7 @@ function build(renderer) {
   const cloudMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
     uniforms: { map: { value: tex('earth2-clouds.png') }, sun: earthMat.uniforms.sun },
     vertexShader: 'varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'uniform sampler2D map;uniform vec3 sun;varying vec2 vU;varying vec3 vN;void main(){float c=texture2D(map,vU).r;float l=dot(normalize(vN),normalize(sun));float lit=smoothstep(-.1,.3,l);gl_FragColor=vec4(vec3(1.)*(.05+.95*lit),c*.75*(.08+.92*lit));}' });
+    fragmentShader: 'uniform sampler2D map;uniform vec3 sun;varying vec2 vU;varying vec3 vN;void main(){float c=texture2D(map,vU).a;float l=dot(normalize(vN),normalize(sun));float lit=smoothstep(-.1,.3,l);gl_FragColor=vec4(vec3(1.)*(.05+.95*lit),c*.55*lit);}' });
   const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.008, 72, 72), cloudMat); earth.add(clouds);
   const atm = new THREE.Mesh(new THREE.SphereGeometry(1.035, 64, 64), new THREE.ShaderMaterial({
     transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -141,8 +141,9 @@ function build(renderer) {
     if (r0.bottom < -innerHeight || r0.top > innerHeight * 2) { sky.style.opacity = 0; requestAnimationFrame(frame); return; }
     const t = (now - t0) / 1000, d = dayPos(); sd += (d - sd) * (reduce ? 1 : .08); pageState(d);
     // the sun: rising at Fajr, high at Dhuhr, low at Asr, setting at Maghrib, behind the Earth for Isha and the night
-    const sunA = lerp(.35, 4.4, clamp((sd + .2) / 5.6));
-    sunV.set(-Math.cos(sunA), .25, Math.sin(sunA) * .9 + .15).normalize();
+    const K = [-1.25, -.15, .55, 1.45, 2.5, 3.1], k = Math.max(0, Math.min(4.999, sd)), ki = Math.floor(k);
+    const sunA = lerp(K[ki], K[ki + 1], smooth(k - ki));
+    sunV.set(Math.sin(sunA), .22, Math.cos(sunA)).normalize();
     earthMat.uniforms.sun.value.copy(sunV);
     sunS.position.copy(sunV).multiplyScalar(18); sunS.material.opacity = clamp(.9 - Math.max(0, sd - 3.4) * .7, 0, .9);
     earth.rotation.y = -1.2 + sd * .55 + t * .012; clouds.rotation.y = t * .004;
